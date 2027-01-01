@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini JARVIS Cloud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><span class="eyebrow">MINI JARVIS / DAY 03</span>
+    <h1>Cloud Voice Console</h1>
+    <p>Ask a question in your language. The cloud model generates the reply.</p></header>
+  <section class="face-panel">
+    <div id="face" class="face" data-mode="idle">
+      <div class="eyes"><i></i><i></i></div><div class="mouth"></div>
+    </div>
+    <p id="status" role="status">Ready</p>
+  </section>
+  <section>
+    <h2>1 · Speak or type</h2>
+    <label for="lang">Microphone language</label>
+    <select id="lang">
+      <option value="">Browser default</option>
+      <option value="en-IN">English</option><option value="hi-IN">Hindi</option>
+      <option value="mr-IN">Marathi</option><option value="ta-IN">Tamil</option>
+      <option value="te-IN">Telugu</option><option value="bn-IN">Bengali</option>
+      <option value="es-ES">Spanish</option><option value="fr-FR">French</option>
+      <option value="ar-SA">Arabic</option><option value="de-DE">German</option>
+    </select>
+    <div class="buttons"><button id="listen">Start microphone</button>
+      <button id="stop" class="secondary" disabled>Stop</button></div>
+    <small>Speech recognition depends on your browser. Select the language you speak, or type below.</small>
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3" maxlength="1000" placeholder="Ask JARVIS anything"></textarea>
+    <label class="auto"><input id="auto" type="checkbox" checked> Reply automatically after speaking</label>
+    <div class="buttons"><button id="generate">Ask cloud AI</button></div>
+  </section>
+  <section>
+    <h2>2 · Cloud reply</h2>
+    <label for="reply">Answer</label><textarea id="reply" rows="5" readonly></textarea>
+    <small id="displayNote">The model also creates a short English OLED caption.</small>
+    <div class="buttons"><button id="speak" class="secondary" disabled>Speak reply</button>
+      <button id="silence" class="secondary">Stop speech</button>
+      <button id="reset" class="secondary">New conversation</button></div>
+    <label class="auto"><input id="readAloud" type="checkbox" checked> Speak replies automatically</label>
+  </section>
+  <section>
+    <h2>3 · EWsim display</h2>
+    <p>Enter the topic from your working ESP32 sketch to send the short caption and face states.</p>
+    <label for="topic">Relay topic</label><input id="topic" maxlength="67" placeholder="jarvis-yourunique123">
+    <small id="relayNote" role="status">Optional. Public topics are visible to others. Use fictional demo questions.</small>
+  </section>
+</main>
+<script src="relay.js"></script>
+<script src="cloud.js"></script>
+</body>
+</html>
