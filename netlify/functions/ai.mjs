@@ -28,7 +28,11 @@ export default async function handler(req) {
     'If campus information is needed and is not supplied, say it is unavailable. ' +
     'Optional campus information: ' + (process.env.JARVIS_CONTEXT || 'None supplied.').slice(0, 4000);
   try {
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' +
+    // Netlify AI Gateway sets GOOGLE_GEMINI_BASE_URL alongside its own key. With your own
+    // GEMINI_API_KEY the gateway leaves both alone, so requests go straight to Google.
+    const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL ||
+      'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+    const res = await fetch(baseUrl + '/v1beta/models/' +
       model + ':generateContent', {
       method:'POST',
       headers:{'Content-Type':'application/json', 'x-goog-api-key':process.env.GEMINI_API_KEY},
@@ -44,7 +48,9 @@ export default async function handler(req) {
     if (!res.ok) {
       const errors = {
         401:'Check the Gemini API key in Netlify.',
-        403:'Check Gemini model access and your API account.',
+        403:process.env.GOOGLE_GEMINI_BASE_URL
+          ? 'AI answers are not set up yet. Add your own GEMINI_API_KEY in Netlify.'
+          : 'Check Gemini model access and your API account.',
         404:'The selected Gemini model is unavailable. Check GEMINI_MODEL.',
         429:'Gemini quota reached. Wait or check your API quota.'
       };
