@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini JARVIS Cloud Voice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><span class="eyebrow">MINI JARVIS / CLOUD VOICE</span>
+<h1>Voice Console</h1><p>Record a question, get a cloud reply and send a caption to EWsim.</p></header>
+<section class="face-panel">
+<div id="face" class="face" data-mode="idle"><div class="eyes"><i></i><i></i></div><div class="mouth"></div></div>
+<p id="status" role="status">Ready</p>
+</section>
+<section>
+<h2>1 · Record a question</h2>
+<label for="lang">Spoken language</label>
+<select id="lang">
+<option value="">Detect language</option>
+<option>English</option><option>Telugu</option><option>Hindi</option><option>Marathi</option>
+<option>Tamil</option><option>Bengali</option><option>Spanish</option><option>French</option><option>Arabic</option>
+</select>
+<div class="buttons"><button id="record">Start recording</button><button id="stop" class="secondary" disabled>Stop and transcribe</button></div>
+<small>Allow microphone access. Recording stops after 12 seconds. The recording is sent to Gemini for transcription.</small>
+<label for="question">Transcribed question or typed text</label>
+<textarea id="question" rows="3" maxlength="1000" placeholder="Your words appear here"></textarea>
+<label class="auto"><input type="checkbox" id="auto" checked> Ask AI after transcription</label>
+<div class="buttons"><button id="ask">Ask cloud AI</button></div>
+</section>
+<section>
+<h2>2 · Cloud reply</h2>
+<label for="reply">Full answer</label><textarea id="reply" rows="5" readonly></textarea>
+<small id="caption">OLED caption will appear here.</small>
+<label class="auto"><input type="checkbox" id="read" checked> Speak reply in browser</label>
+<div class="buttons"><button id="speak" class="secondary" disabled>Speak reply</button>
+<button id="silence" class="secondary">Stop speech</button>
+<button id="reset" class="secondary">New conversation</button></div>
+</section>
+<section>
+<h2>3 · EWsim connection</h2>
+<label for="topic">Relay topic from your ESP32 sketch</label>
+<input id="topic" value="jarvis-K7m2Q9v4N8p6" maxlength="60">
+<small>Use the same topic in the sketch and here. The relay is public. Use fictional demo content.</small>
+<p id="relayStatus" role="status">Waiting for a reply to send.</p>
+<p id="deviceStatus" role="status">Waiting for ESP32 confirmation.</p>
+</section>
+</main>
+<script src="voice.js"></script>
+</body>
+</html>
